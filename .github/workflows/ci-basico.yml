@@ -1,0 +1,20 @@
+name: CI Basico DevOps
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  verificar-projeto:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar codigo do repositorio
+        uses: actions/checkout@v4
+
+      - name: Validar arquivos do projeto
+        run: |
+          echo "Ambiente Linux iniciado com sucesso!"
+          ls -la
+          cat projeto.md
